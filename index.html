@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014"><title>NIMA T.B.D — Control Room</title>
+<style>
+:root{--bg:#0d0d11;--panel:#17171e;--panel2:#20202a;--line:#30303b;--txt:#f4f1f8;--muted:#a6a2b1;--accent:#c6a6ff;--green:#9ad9b0;--yellow:#f0cb83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#35244d 0,transparent 42%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{padding:28px max(20px,calc((100% - 1120px)/2)) 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px}
+main{max-width:1120px;margin:auto;padding:26px 20px 60px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}h1{font-size:27px;margin:0 0 4px}h2{font-size:17px;margin:0 0 14px}p{margin:0;color:var(--muted)}.date{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#141419);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.metric{font-size:28px;font-weight:800;margin:8px 0 0}.metric small{font-size:12px;color:var(--muted);font-weight:400}.area{min-height:145px}.area .symbol{font-size:23px}.area h2{margin:8px 0 2px}.section{margin-top:24px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:9px 13px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}.btn.primary{background:var(--accent);color:#17121f;border-color:var(--accent);font-weight:700}.btn:hover{filter:brightness(1.12)}.tasklist{display:grid;gap:9px}.task{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#1e1e26;border:1px solid #2b2b35}.task input{accent-color:var(--accent);width:17px;height:17px}.task.done .taskname{text-decoration:line-through;color:var(--muted)}.taskname{flex:1}.tag{font-size:10px;color:var(--accent);background:#30253e;padding:3px 8px;border-radius:20px}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;font-size:13px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input,select{background:#101016;border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font:inherit;min-width:0}form input{flex:1;min-width:180px}select{max-width:180px}.notes{width:100%;min-height:100px;resize:vertical;background:#101016;border:1px solid var(--line);color:var(--txt);padding:12px;border-radius:10px;font:inherit}.status{font-size:11px;color:var(--yellow)}footer{max-width:1120px;margin:auto;padding:0 20px 30px;color:var(--muted);font-size:11px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.area{min-height:unset}.welcome{align-items:start}h1{font-size:22px}}
+</style></head>
+<body>
+<header><div><div class="brand">NIMA <span>T.B.D</span> / CONTROL ROOM</div><div class="sub">مرکز فرمان زندگی، موسیقی و خلاقیت</div></div><div class="date" id="today"></div></header>
+<main>
+<div class="welcome"><div><h1>اتاق کنترل آماده است.</h1><p>یک نمای روشن از وضعیت فعلی و قدم بعدی.</p></div><span class="status">نسخه ۱ · ذخیره‌سازی محلی این مرورگر</span></div>
+<div class="grid">
+<div class="card"><div class="sub">کارهای باز</div><div class="metric" id="openCount">۰</div><p>وظایف باقی‌مانده</p></div>
+<div class="card"><div class="sub">کارهای انجام‌شده</div><div class="metric" id="doneCount">۰</div><p>پیشرفت ثبت‌شده</p></div>
+<div class="card"><div class="sub">حوزه‌های فعال</div><div class="metric">۰۳</div><p>موسیقی · استودیو · زندگی</p></div>
+</div>
+<div class="grid section">
+<div class="card area"><div class="symbol">♫</div><h2>موسیقی</h2><p>ساخت آثار، ارزیابی فنی، هویت هنری و برنامه انتشار.</p></div>
+<div class="card area"><div class="symbol">✳</div><h2>استودیوی خلاقیت</h2><p>ایده‌ها، تولید محتوا، ابزارها و پروژه‌های بصری.</p></div>
+<div class="card area"><div class="symbol">⌂</div><h2>زندگی شخصی</h2><p>اهداف، نظم روزانه، تصمیم‌ها و امور جاری.</p></div>
+</div>
+<div class="section card">
+<div class="row"><h2>فهرست کارها</h2><button class="btn" id="clearDone">پاک‌کردن انجام‌شده‌ها</button></div>
+<div id="tasks" class="tasklist"></div>
+<form id="taskForm"><input id="taskInput" placeholder="کار بعدی را بنویس..." maxlength="120" required><select id="taskArea"><option value="موسیقی">موسیقی</option><option value="استودیو">استودیو</option><option value="زندگی">زندگی</option></select><button class="btn primary" type="submit">افزودن کار</button></form>
+</div>
+<div class="section card"><h2>یادداشت مرکزی</h2><p style="margin-bottom:10px">ایده‌ها و تصمیم‌های مهم را اینجا نگه دار.</p><textarea id="notes" class="notes" placeholder="یادداشت‌های پروژه..."></textarea><div class="row" style="margin-top:10px"><span class="sub" id="saveState">ذخیره خودکار روی همین دستگاه</span><button class="btn" id="export">خروجی پشتیبان JSON</button></div></div>
+</main><footer>NIMA T.B.D · Control Room · اطلاعات این نسخه فقط در حافظه مرورگر همین دستگاه ذخیره می‌شود. اتصال حساب کاربری و همگام‌سازی ابری در مرحله بعد انجام می‌شود.</footer>
+<script>
+const $=s=>document.querySelector(s);const key='nima-tbd-control-room-v1';
+let data={tasks:[],notes:''};try{data={...data,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+$('#today').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+function save(){localStorage.setItem(key,JSON.stringify(data));$('#saveState').textContent='ذخیره شد · '+new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(new Date());render()}
+function render(){const root=$('#tasks');root.innerHTML='';data.tasks.forEach((t,i)=>{const el=document.createElement('div');el.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;cb.addEventListener('change',()=>{t.done=cb.checked;save()});const name=document.createElement('span');name.className='taskname';name.textContent=t.name;const tag=document.createElement('span');tag.className='tag';tag.textContent=t.area;const del=document.createElement('button');del.className='btn';del.textContent='×';del.title='حذف';del.addEventListener('click',()=>{data.tasks.splice(i,1);save()});el.append(cb,name,tag,del);root.append(el)});if(!data.tasks.length)root.innerHTML='<div class="empty">هنوز کاری ثبت نشده؛ اولین قدم را اضافه کن.</div>';$('#openCount').textContent=fa(data.tasks.filter(t=>!t.done).length);$('#doneCount').textContent=fa(data.tasks.filter(t=>t.done).length)}
+$('#taskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#taskInput').value.trim();if(!name)return;data.tasks.unshift({name,area:$('#taskArea').value,done:false});$('#taskInput').value='';save()});
+$('#clearDone').addEventListener('click',()=>{data.tasks=data.tasks.filter(t=>!t.done);save()});
+$('#notes').value=data.notes;$('#notes').addEventListener('input',()=>{data.notes=$('#notes').value;localStorage.setItem(key,JSON.stringify(data));$('#saveState').textContent='یادداشت ذخیره شد'});
+$('#export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NIMA-TBD-backup.json';a.click();URL.revokeObjectURL(a.href)});
+render();
+</script></body></html>
