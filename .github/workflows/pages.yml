@@ -26,11 +26,11 @@ jobs:
           import re
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, re.I | re.S)
+          scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, re.I | re.S)
           inline_scripts = [script for script in scripts if script.strip()]
           if not inline_scripts:
               raise SystemExit("No inline JavaScript found")
-          Path("/tmp/control-room-inline.js").write_text("\\n".join(inline_scripts), encoding="utf-8")
+          Path("/tmp/control-room-inline.js").write_text("\n".join(inline_scripts), encoding="utf-8")
           PY
           node --check /tmp/control-room-inline.js
       - name: Configure Pages
