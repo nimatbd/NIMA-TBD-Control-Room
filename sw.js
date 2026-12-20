@@ -1,4 +1,4 @@
-const CACHE_NAME = "nima-tbd-control-room-v1";
+const CACHE_NAME = "nima-tbd-control-room-v2";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
