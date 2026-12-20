@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "NIMA T.B.D — Control Room",
+  "short_name": "NIMA Control",
+  "description": "مرکز فرمان زندگی، موسیقی و خلاقیت NIMA T.B.D",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0d11",
+  "theme_color": "#0d0d11",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
