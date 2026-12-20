@@ -12,6 +12,8 @@ main{max-width:1120px;margin:auto;padding:26px 20px 60px}.welcome{display:flex;j
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#141419);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.metric{font-size:28px;font-weight:800;margin:8px 0 0}.metric small{font-size:12px;color:var(--muted);font-weight:400}.area{min-height:145px}.area .symbol{font-size:23px}.area h2{margin:8px 0 2px}.section{margin-top:24px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:9px 13px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}.btn.primary{background:var(--accent);color:#17121f;border-color:var(--accent);font-weight:700}.btn:hover{filter:brightness(1.12)}.tasklist{display:grid;gap:9px}.task{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#1e1e26;border:1px solid #2b2b35}.task input{accent-color:var(--accent);width:17px;height:17px}.task.done .taskname{text-decoration:line-through;color:var(--muted)}.taskname{flex:1}.tag{font-size:10px;color:var(--accent);background:#30253e;padding:3px 8px;border-radius:20px}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;font-size:13px}
 form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input,select{background:#101016;border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font:inherit;min-width:0}form input{flex:1;min-width:180px}select{max-width:180px}.notes{width:100%;min-height:100px;resize:vertical;background:#101016;border:1px solid var(--line);color:var(--txt);padding:12px;border-radius:10px;font:inherit}.status{font-size:11px;color:var(--yellow)}footer{max-width:1120px;margin:auto;padding:0 20px 30px;color:var(--muted);font-size:11px}
 
+
+.quickNav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin:-8px 0 16px;scrollbar-width:thin}.quickNav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:11px;padding:7px 11px;border:1px solid var(--line);border-radius:30px;background:#17171e}.quickNav a:hover{color:var(--txt);border-color:var(--accent)}
 .releaseGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.releaseCard{background:#1c1b24;border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.releaseCard h3{font-size:15px;margin:0 0 5px}.releaseMeta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.releaseActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.releaseActions select{max-width:190px;padding:7px 9px;font-size:11px}.releaseNote{font-size:12px;white-space:pre-wrap;margin:8px 0}.releaseLink{font-size:11px;color:var(--accent);overflow-wrap:anywhere}.releaseForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.releaseForm input,.releaseForm select,.releaseForm textarea{width:100%;max-width:none}.releaseForm textarea{grid-column:1/-1;min-height:76px;resize:vertical;background:#101016;border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font:inherit}.releaseForm button{justify-self:start}.releaseForm .wide{grid-column:1/-1}@media(max-width:720px){.releaseGrid{grid-template-columns:1fr}.releaseForm{grid-template-columns:1fr}.releaseForm textarea,.releaseForm .wide{grid-column:auto}}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.area{min-height:unset}.welcome{align-items:start}h1{font-size:22px}}
 
@@ -21,12 +23,15 @@ form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input,select{background
 <header><div><div class="brand">NIMA <span>T.B.D</span> / CONTROL ROOM</div><div class="sub">مرکز فرمان زندگی، موسیقی و خلاقیت</div></div><div class="date" id="today"></div></header>
 <main>
 <div class="welcome"><div><h1>اتاق کنترل آماده است.</h1><p>یک نمای روشن از وضعیت فعلی و قدم بعدی.</p></div><span class="status">نسخه ۲ · همگام‌سازی ابری و دسترسی امن</span></div>
+<nav class="quickNav" aria-label="ناوبری سریع">
+<a href="#dashboard">نمای کلی</a><a href="#musicCommandCenter">موسیقی</a><a href="#creativeStudio">استودیو</a><a href="#goalTracker">هدف‌ها</a><a href="#decisionLog">تصمیم‌ها</a><a href="#tasksSection">کارها</a><a href="#notesSection">یادداشت</a>
+</nav>
 <div class="card authPanel">
 <h2>ورود امن به اتاق کنترل</h2><p>برای همگام‌سازی اطلاعات بین دستگاه‌ها، با حساب خودت وارد شو یا حساب بساز.</p>
 <form id="authForm" style="display:block"><label class="sub" for="authEmail">ایمیل</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required><label class="sub" for="authPassword">رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="حداقل ۸ کاراکتر" required><div class="authActions"><button class="btn primary" type="submit">ورود</button><button class="btn" type="button" id="signup">ساخت حساب</button><button class="btn" type="button" id="forgotPassword">فراموشی رمز عبور</button></div></form><form id="recoveryForm" style="display:none; margin-top:12px"><label class="sub" for="newPassword">رمز عبور جدید</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر" required><button class="btn primary" type="submit">ثبت رمز جدید</button></form><div class="authHint" id="authMessage">اطلاعات با حساب کاربری تو و سیاست‌های دسترسی Supabase محافظت می‌شوند.</div>
 </div>
 <div class="row" id="accountBar" style="display:none;margin-bottom:16px"><span class="sub" id="accountEmail"></span><button class="btn" id="signout">خروج از حساب</button></div>
-<div class="grid">
+<div class="grid" id="dashboard">
 <div class="card"><div class="sub">کارهای باز</div><div class="metric" id="openCount">۰</div><p>وظایف باقی‌مانده</p></div>
 <div class="card"><div class="sub">کارهای انجام‌شده</div><div class="metric" id="doneCount">۰</div><p>پیشرفت ثبت‌شده</p></div>
 <div class="card"><div class="sub">حوزه‌های فعال</div><div class="metric">۰۳</div><p>موسیقی · استودیو · زندگی</p></div>
@@ -39,7 +44,6 @@ form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input,select{background
 <div class="card area"><div class="symbol">✳</div><h2>استودیوی خلاقیت</h2><p>ایده‌ها، تولید محتوا، ابزارها و پروژه‌های بصری.</p></div>
 <div class="card area"><div class="symbol">⌂</div><h2>زندگی شخصی</h2><p>اهداف، نظم روزانه، تصمیم‌ها و امور جاری.</p></div>
 </div>
-<div class="section card">
 <div class="section card" id="musicCommandCenter">
 <div class="row"><div><h2>Music Command Center</h2><p>مسیر هر اثر را از ایده تا انتشار مدیریت کن.</p></div><span class="tag" id="releaseCount">۰ اثر</span></div>
 <form id="releaseForm" class="releaseForm">
@@ -92,11 +96,12 @@ form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input,select{background
 </form>
 <div id="decisions" class="releaseGrid"><div class="empty">در حال بارگذاری تصمیم‌ها…</div></div>
 </div>
+<div class="section card" id="tasksSection">
 <div class="row"><h2>فهرست کارها</h2><button class="btn" id="clearDone">پاک‌کردن انجام‌شده‌ها</button></div>
 <div id="tasks" class="tasklist"></div>
 <form id="taskForm"><input id="taskInput" placeholder="کار بعدی را بنویس..." maxlength="120" required><select id="taskArea"><option value="موسیقی">موسیقی</option><option value="استودیو">استودیو</option><option value="زندگی">زندگی</option></select><button class="btn primary" type="submit">افزودن کار</button></form>
 </div>
-<div class="section card"><h2>یادداشت مرکزی</h2><p style="margin-bottom:10px">ایده‌ها و تصمیم‌های مهم را اینجا نگه دار.</p><textarea id="notes" class="notes" placeholder="یادداشت‌های پروژه..."></textarea><div class="row" style="margin-top:10px"><span class="sub" id="saveState">ذخیره خودکار روی همین دستگاه</span><button class="btn" id="export">خروجی پشتیبان JSON</button></div></div>
+<div class="section card" id="notesSection"><h2>یادداشت مرکزی</h2><p style="margin-bottom:10px">ایده‌ها و تصمیم‌های مهم را اینجا نگه دار.</p><textarea id="notes" class="notes" placeholder="یادداشت‌های پروژه..."></textarea><div class="row" style="margin-top:10px"><span class="sub" id="saveState">ذخیره خودکار روی همین دستگاه</span><button class="btn" id="export">خروجی پشتیبان JSON</button></div></div>
 </main><footer>NIMA T.B.D · Control Room · اطلاعات پس از ورود در Supabase ذخیره می‌شوند و با سیاست‌های دسترسی کاربر محافظت می‌شوند.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
