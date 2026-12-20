@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101014"><title>NIMA T.B.D — Control Room</title>
+<meta name="theme-color" content="#0d0d11"><meta name="description" content="NIMA T.B.D — Personal artist command center"><meta name="application-name" content="NIMA T.B.D Control Room"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><title>NIMA T.B.D — Control Room</title>
 <style>
 :root{--bg:#0d0d11;--panel:#17171e;--panel2:#20202a;--line:#30303b;--txt:#f4f1f8;--muted:#a6a2b1;--accent:#c6a6ff;--green:#9ad9b0;--yellow:#f0cb83}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#35244d 0,transparent 42%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
@@ -69,7 +69,7 @@ $('#taskForm').addEventListener('submit',async e=>{e.preventDefault();const name
 $('#clearDone').addEventListener('click',async()=>{const ids=data.tasks.filter(t=>t.done).map(t=>t.id).filter(Boolean);if(ids.length){const {error}=await sb.from('tasks').delete().in('id',ids).eq('user_id',user.id);if(error){status('حذف انجام‌شده‌ها ناموفق: '+error.message);return}}data.tasks=data.tasks.filter(t=>!t.done);persistLocal();render()});
 $('#notes').addEventListener('input',()=>{data.notes=$('#notes').value;persistLocal();$('#saveState').textContent='در انتظار ذخیره ابری…';clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{if(!user)return;let result;if(noteId)result=await sb.from('notes').update({body:data.notes}).eq('id',noteId).eq('user_id',user.id);else result=await sb.from('notes').insert({user_id:user.id,area:'cross_domain',title:'یادداشت مرکزی',body:data.notes}).select('id').single();if(result.error){status('ذخیره یادداشت ناموفق: '+result.error.message);return}if(result.data?.id)noteId=result.data.id;$('#saveState').textContent='یادداشت در Supabase ذخیره شد'},800)});
 $('#export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NIMA-TBD-backup.json';a.click();URL.revokeObjectURL(a.href)});
-const recoveryMode=new URLSearchParams(window.location.search).get('mode')==='recovery'||new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery';
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker registration failed',err)));}\nconst recoveryMode=new URLSearchParams(window.location.search).get('mode')==='recovery'||new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery';
 function showRecoveryForm(){document.body.classList.add('recovering');$('#authForm').style.display='none';$('#recoveryForm').style.display='block';status('لینک بازیابی تأیید شد؛ رمز جدید حداقل ۸ کاراکتری را وارد کن.');}
 sb.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'||(recoveryMode&&session)){showRecoveryForm();if(session)enter(session);return}if(session)enter(session);else enter(null)});
 sb.auth.getSession().then(({data,error})=>{if(error){status(error.message);return}if(recoveryMode&&data.session)showRecoveryForm();enter(data.session)});
