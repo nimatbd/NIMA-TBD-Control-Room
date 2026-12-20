@@ -116,7 +116,7 @@ function page(title: string, message: string) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const url = new URL(req.url);
-  const action = url.searchParams.get("action") || "connect";
+  const action = url.searchParams.get("action") || ((url.searchParams.has("code") || url.searchParams.has("error")) ? "callback" : "connect");
   try {
     if (!clientId || !clientSecret || !redirectUri) {
       return json({ error: "Microsoft OAuth is not configured. Add ONENOTE_CLIENT_ID, ONENOTE_CLIENT_SECRET and ONENOTE_REDIRECT_URI to Supabase Edge Function secrets." }, 503);
