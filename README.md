@@ -1,6 +1,6 @@
-# NIMA T.B.D — Control Room
+# NIMATBD — Control Room
 
-اتاق فرمان NIMA T.B.D برای مدیریت موسیقی، استودیوی خلاقیت و زندگی شخصی.
+اتاق فرمان NIMATBD برای مدیریت موسیقی، استودیوی خلاقیت و زندگی شخصی.
 
 ## وضعیت فعلی
 
@@ -36,7 +36,7 @@
 
 ## زیرساخت داده و امنیت
 
-- Supabase پروژهٔ NIMA-TBD برای احراز هویت و پایگاه داده استفاده می‌شود.
+- Supabase پروژهٔ NIMATBD برای احراز هویت و پایگاه داده استفاده می‌شود.
 - ۱۰ جدول دامنه‌ای موجودند: `projects`, `tasks`, `goals`, `decisions`, `notes`, `music_releases`, `content_assets`, `calendar_events`, `integration_links`, `activity_log`.
 - باکت `control-room-assets` خصوصی است؛ مجوزهای Storage فقط مسیر پوشه متعلق به `auth.uid()` را برای خواندن، بارگذاری و حذف مجاز می‌کنند.
 - RLS روی جداول عمومی فعال است؛ سیاست‌های مالکیت مبتنی بر `auth.uid() = user_id` بررسی شده‌اند.
