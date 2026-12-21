@@ -1,4 +1,4 @@
-name: Deploy NIMA T.B.D Control Room to GitHub Pages
+name: Deploy NIMATBD Control Room to GitHub Pages
 
 on:
   push:
