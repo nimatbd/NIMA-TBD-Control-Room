@@ -1,0 +1,28 @@
+from pathlib import Path
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+html = (ROOT / "index.html").read_text(encoding="utf-8")
+manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+
+required_files = ["index.html", "manifest.webmanifest", "icon.svg", "sw.js"]
+for name in required_files:
+    assert (ROOT / name).is_file(), f"Missing required PWA asset: {name}"
+
+assert '<html lang="fa" dir="rtl">' in html, "The app must remain Persian and RTL"
+for section_id in (
+    "projectHub", "musicCommandCenter", "creativeStudio", "goalTracker",
+    "decisionLog", "tasksSection", "calendarSection", "sharedNotesInbox",
+    "notesSection",
+):
+    assert f'id="{section_id}"' in html, f"Missing V1 section: {section_id}"
+
+assert manifest.get("start_url") == "./"
+assert manifest.get("scope") == "./"
+assert manifest.get("display") == "standalone"
+assert manifest.get("share_target", {}).get("action") == "./"
+assert any(icon.get("src") == "./icon.svg" for icon in manifest.get("icons", []))
+assert "control-room-assets" in html, "Private asset bucket integration missing"
+assert "createSignedUrl" in html, "Private signed-download flow missing"
+
+print("PASS: V1 sections, Persian RTL shell, PWA manifest/share target, and private asset integration")
