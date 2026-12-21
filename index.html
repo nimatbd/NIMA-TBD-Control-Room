@@ -494,6 +494,68 @@ $('#signout').addEventListener('click',async()=>{showWorkspacePage(null);const {
 $('#taskForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#taskInput').value.trim();if(!name||!user)return;const area=$('#taskArea').value,priority=$('#taskPriority').value,due=$('#taskDue').value;const payload={user_id:user.id,project_id:$('#taskProject').value||null,area:areaToDb(area),title:name,status:'todo',priority,due_at:due?new Date(due+'T12:00:00').toISOString():null};const {data:row,error}=await sb.from('tasks').insert(payload).select('id').single();if(error){status('ذخیره کار ناموفق: '+error.message);return}data.tasks.unshift({id:row.id,name,area,done:false,priority,dueAt:payload.due_at,projectId:payload.project_id});$('#taskInput').value='';$('#taskDue').value='';persistLocal();render();$('#saveState').textContent='وظیفه در Supabase ذخیره شد'});
 $('#clearDone').addEventListener('click',async()=>{const ids=data.tasks.filter(t=>t.done).map(t=>t.id).filter(Boolean);if(ids.length){const {error}=await sb.from('tasks').delete().in('id',ids).eq('user_id',user.id);if(error){status('حذف انجام‌شده‌ها ناموفق: '+error.message);return}}data.tasks=data.tasks.filter(t=>!t.done);persistLocal();render()});
 $('#export').addEventListener('click',()=>{const backup={app:'NIMATBD Control Room',version:4,exportedAt:new Date().toISOString(),projects,releases,musicIdeas,assets,goals,decisions,calendarEvents,sharedNotes,tasks:data.tasks,};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NIMA-TBD-Control-Room-backup.json';a.click();URL.revokeObjectURL(a.href)});
+
+let activeEntry={type:null,id:null,row:null,noteRow:null};
+const entryTypes={
+ project:{label:'دفتر پروژه',title:'name',body:'description',fields:[
+  {key:'name',label:'نام پروژه',kind:'text'},
+  {key:'area',label:'حوزه',kind:'select',options:projectAreas},
+  {key:'status',label:'وضعیت',kind:'select',options:projectStatuses},
+  {key:'target_date',label:'تاریخ هدف',kind:'jalali'}]},
+ musicIdea:{label:'دفتر ایده موسیقی',title:'title',body:'body',fields:[
+  {key:'title',label:'عنوان ایده',kind:'text'},
+  {key:'idea_type',label:'دسته ایده',kind:'select',options:{song:'ایده آهنگ',hook:'هوک / ملودی',phrase:'عبارت / قافیه',concept:'موضوع / کانسپت'}}]},
+ asset:{label:'دفتر استودیوی خلاقیت',title:'title',body:'notebook',fields:[
+  {key:'title',label:'عنوان دارایی',kind:'text'},
+  {key:'asset_type',label:'نوع دارایی',kind:'select',options:assetTypes},
+  {key:'status',label:'مرحله تولید',kind:'select',options:assetStatuses},
+  {key:'platform',label:'پلتفرم',kind:'text'},
+  {key:'project_id',label:'پروژه مرتبط',kind:'select',options:'projects'},
+  {key:'publish_at',label:'زمان انتشار',kind:'datetime'},
+  {key:'external_url',label:'لینک خارجی',kind:'text'}]},
+ goal:{label:'دفتر هدف',title:'title',body:'description',fields:[
+  {key:'title',label:'عنوان هدف',kind:'text'},
+  {key:'area',label:'حوزه',kind:'select',options:goalAreas},
+  {key:'project_id',label:'پروژه مرتبط',kind:'select',options:'projects'},
+  {key:'target_date',label:'موعد هدف',kind:'jalali'},
+  {key:'progress_percent',label:'درصد پیشرفت',kind:'number'},
+  {key:'status',label:'وضعیت',kind:'select',options:goalStatuses}]},
+ decision:{label:'دفتر تصمیم',title:'title',body:'decision',extra:'rationale',fields:[
+  {key:'title',label:'عنوان تصمیم',kind:'text'},
+  {key:'area',label:'حوزه',kind:'select',options:decisionAreas},
+  {key:'status',label:'وضعیت',kind:'select',options:decisionStatuses},
+  {key:'review_at',label:'تاریخ بازبینی',kind:'jalali'}]}
+};
+function localDateTimeValue(value){if(!value)return '';const d=new Date(value);if(Number.isNaN(d.getTime()))return '';const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);return local.toISOString().slice(0,16)}
+function makeEntryField(def,row){const wrap=document.createElement('div');wrap.className='entryField';const label=document.createElement('label');label.textContent=def.label;label.htmlFor='entryField-'+def.key;let input;
+ if(def.kind==='select'){input=document.createElement('select');let opts=def.options;if(opts==='projects'){opts={'':'بدون پروژه'};projects.forEach(p=>opts[p.id]=p.name)}Object.entries(opts||{}).forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;input.append(o)})}
+ else{input=document.createElement('input');input.type=def.kind==='number'?'number':def.kind==='datetime'?'datetime-local':'text';if(def.kind==='number'){input.min='0';input.max='100'}if(def.kind==='jalali'){input.inputMode='numeric';input.placeholder='۱۴۰۵/۰۹/۳۰'}if(def.kind==='text')input.maxLength=def.key==='title'||def.key==='name'?180:500}
+ input.id='entryField-'+def.key;input.dataset.entryKey=def.key;
+ let value=row[def.key];if(def.key==='idea_type')value=(row.tags||[]).find(t=>t!=='music-idea')||'song';
+ if(def.kind==='jalali')value=jalaliFromIso(value||'');else if(def.kind==='datetime')value=localDateTimeValue(value);else if(value===null||value===undefined)value='';
+ input.value=value;wrap.append(label,input);return wrap}
+async function openEntryBook(type,id){const config=entryTypes[type];if(!config)return;const collections={project:projects,musicIdea:musicIdeas,asset:assets,goal:goals,decision:decisions};const row=collections[type]?.find(x=>x.id===id);if(!row)return;activeEntry={type,id,row,noteRow:null};if(type==='asset'){const {data,error}=await sb.from('notes').select('id,title,body,tags').eq('user_id',user.id).eq('area','entry_notebooks').contains('tags',['asset:'+id]).maybeSingle();if(error){status('بارگذاری دفتر دارایی ناموفق: '+error.message);return}activeEntry.noteRow=data||null}
+ $('#entryKind').textContent=config.label;$('#entryHeadingTitle').textContent=row[config.title]||'بدون عنوان';const meta=$('#entryMeta');meta.innerHTML='';config.fields.forEach(def=>meta.append(makeEntryField(def,row)));
+ $('#entryBodyLabel').textContent=type==='decision'?'متن تصمیم و یادداشت‌ها':type==='musicIdea'?'متن ایده و ادامه پرورش آن':type==='goal'?'برنامه، قدم‌ها و یادداشت‌های هدف':type==='asset'?'دفتر تولید، ایده‌های اجرایی و جزئیات محتوا':'شرح پروژه و فضای یادداشت‌های آن';
+ $('#entryBody').value=type==='asset'?(activeEntry.noteRow?.body||''):(row[config.body]||'');
+ $('#entryBody').placeholder=type==='project'?'شرح پروژه، مسیر اجرا، ایده‌ها و یادداشت‌ها…':type==='musicIdea'?'ایده را اینجا گسترش بده؛ کلمات، هوک، ملودی یا کانسپت…':type==='goal'?'قدم‌های اجرایی، معیارهای موفقیت و گزارش پیشرفت…':type==='decision'?'تصمیم نهایی، ملاحظات و جزئیات اجرایی…':'برنامه تولید، سناریو، کپشن، جزئیات طراحی و لینک‌ها…';
+ const extraWrap=$('#entryExtraWrap');extraWrap.hidden=type!=='decision';if(type==='decision'){$('#entryExtra').value=row.rationale||'';$('#entryExtraLabel').textContent='دلیل و معیارهای تصمیم'}else $('#entryExtra').value='';
+ $('#entrySaveState').textContent='دفتر آماده ویرایش است';$('#entryEditor').classList.add('open');$('#entryEditor').setAttribute('aria-hidden','false');setTimeout(()=>$('#entryBody').focus(),80)}
+function closeEntryBook(){if($('#entryEditor').classList.contains('open')){$('#entryEditor').classList.remove('open');$('#entryEditor').setAttribute('aria-hidden','true');activeEntry={type:null,id:null,row:null,noteRow:null}}}
+$('#closeEntry').addEventListener('click',closeEntryBook);
+$('#saveEntry').addEventListener('click',async()=>{const {type,id,row,noteRow}=activeEntry,config=entryTypes[type];if(!config||!user)return;const patch={};for(const def of config.fields){const field=$('#entryField-'+def.key);let value=field?.value??'';if(def.kind==='jalali'){value=isoFromJalali(value);if(value===null){field.setCustomValidity('تاریخ شمسی معتبر وارد کن؛ نمونه: ۱۴۰۵/۰۹/۳۰');field.reportValidity();return}field.setCustomValidity('');if(def.key==='review_at')value=value?new Date(value+'T12:00:00').toISOString():null}
+ if(def.kind==='datetime')value=value?new Date(value).toISOString():null;if(def.kind==='number')value=Math.max(0,Math.min(100,Number(value)||0));if(def.kind==='text'||def.kind==='select')value=String(value).trim();if(['project_id','platform','external_url','target_date','review_at'].includes(def.key)&&value==='')value=null;patch[def.key]=value}
+ const body=$('#entryBody').value;const button=$('#saveEntry');button.disabled=true;button.textContent='در حال ذخیره…';$('#entrySaveState').textContent='در حال ذخیره تغییرات…';let result;
+ if(type==='project')result=await sb.from('projects').update({...patch,description:body||null}).eq('id',id).eq('user_id',user.id).select('id,name,area,description,status,target_date').single();
+ if(type==='musicIdea'){const ideaType=patch.idea_type;delete patch.idea_type;result=await sb.from('notes').update({title:patch.title,body,tags:['music-idea',ideaType]}).eq('id',id).eq('user_id',user.id).select('id,title,body,created_at,tags').single()}
+ if(type==='asset'){result=await sb.from('content_assets').update(patch).eq('id',id).eq('user_id',user.id).select('id,title,asset_type,status,platform,publish_at,external_url,storage_path,project_id').single();if(!result.error){const notePayload={user_id:user.id,area:'entry_notebooks',title:'دفتر دارایی · '+id,body,tags:['entry-notebook','asset:'+id]};const noteResult=noteRow?await sb.from('notes').update({body}).eq('id',noteRow.id).eq('user_id',user.id).select('id,title,body,tags').single():await sb.from('notes').insert(notePayload).select('id,title,body,tags').single();if(noteResult.error)result={error:noteResult.error};else activeEntry.noteRow=noteResult.data}}
+ if(type==='goal'){const progress=patch.progress_percent??row.progress_percent; if(progress===100)patch.status='completed';result=await sb.from('goals').update({...patch,description:body||null}).eq('id',id).eq('user_id',user.id).select('id,title,area,description,progress_percent,status,target_date,project_id').single()}
+ if(type==='decision')result=await sb.from('decisions').update({...patch,decision:body,rationale:$('#entryExtra').value.trim()||null,review_at:patch.review_at}).eq('id',id).eq('user_id',user.id).select('id,title,area,decision,rationale,review_at,status,decided_at').single();
+ button.disabled=false;button.textContent='ذخیره دفتر';if(result?.error){$('#entrySaveState').textContent='ذخیره ناموفق';status('ذخیره دفتر ناموفق: '+result.error.message);return}
+ const updated=result.data;const list={project:projects,musicIdea:musicIdeas,asset:assets,goal:goals,decision:decisions}[type];const index=list.findIndex(x=>x.id===id);if(index>=0)list[index]=updated;$('#entryHeadingTitle').textContent=updated[config.title]||'بدون عنوان';$('#entrySaveState').textContent='تمام تغییرات ذخیره شد';({project:renderProjects,musicIdea:renderMusicIdeas,asset:renderAssets,goal:renderGoals,decision:renderDecisions}[type])();status('دفتر با موفقیت ذخیره شد.')});
+['projects','musicIdeasList','assets','goals','decisions'].forEach(rootId=>{$('#'+rootId).addEventListener('click',e=>{const interactive=e.target.closest('button,select,input,a');const trigger=e.target.closest('[data-open-entry]');if(interactive&&!interactive.dataset.openEntry)return;if(!trigger)return;const type=trigger.dataset.openEntry,id=trigger.dataset.entryId;if(type&&id)openEntryBook(type,id)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeEntryBook();closeLyrics()}});
+
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker registration failed',err)));}
 const recoveryMode=new URLSearchParams(window.location.search).get('mode')==='recovery'||new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery';
 function showRecoveryForm(){document.body.classList.add('recovering');$('#authForm').style.display='none';$('#recoveryForm').style.display='block';status('لینک بازیابی تأیید شد؛ رمز جدید حداقل ۸ کاراکتری را وارد کن.');}
