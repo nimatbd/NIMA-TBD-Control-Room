@@ -19,7 +19,7 @@ for section_id in (
 assert 'id="notesSection"' not in html, "The generic notes page should remain removed"
 assert "workspaceNotebook" not in html, "Generic bottom notebooks should remain removed"
 assert 'id="entryEditor"' in html, "Unified entry notebook editor is missing"
-assert "entry-notebooks" in html, "Per-entry notebook storage is missing"
+assert "entry_notebooks" in html, "Per-entry notebook storage is missing"
 assert "#projectHub .releaseForm textarea" in html, "Project Hub dark writing field fix is missing"
 for token in ("jalaliFromIso", "isoFromJalali", "jalaliDateTimeFromIso", "isoDateTimeFromJalali", "initJalaliDateInputs", "data-open-entry", "folder-project", "folder-idea", "folder-asset", "folder-goal", "folder-decision"):
     assert token in html, f"Missing workspace folder or Jalali support: {token}"
