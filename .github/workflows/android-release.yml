@@ -3,14 +3,10 @@ name: Build NIMATBD Android
 on:
   workflow_dispatch:
   push:
-    paths:
-      - "android/**"
-      - ".github/workflows/android-release.yml"
+    paths: ["android/**", ".github/workflows/android-release.yml"]
     branches: [main]
   pull_request:
-    paths:
-      - "android/**"
-      - ".github/workflows/android-release.yml"
+    paths: ["android/**", ".github/workflows/android-release.yml"]
     branches: [main]
 
 permissions:
@@ -45,7 +41,6 @@ jobs:
         run: gradle --no-daemon assembleDebug
       - name: Prepare upload signing key
         if: env.ANDROID_KEYSTORE_BASE64 != ''
-        env:
         run: |
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/nimatbd-upload.jks"
           test -s "$RUNNER_TEMP/nimatbd-upload.jks"
@@ -56,11 +51,11 @@ jobs:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/nimatbd-upload.jks
         run: gradle --no-daemon assembleRelease bundleRelease
       - name: Generate Digital Asset Links
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        if: github.event_name != 'pull_request' && env.ANDROID_KEYSTORE_BASE64 != '' && env.ANDROID_KEYSTORE_PASSWORD != '' && env.ANDROID_KEY_ALIAS != '' && env.ANDROID_KEY_PASSWORD != ''
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/nimatbd-upload.jks
-          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          STORE_PASSWORD: ${{ env.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ env.ANDROID_KEY_ALIAS }}
         run: |
           FINGERPRINT="$(keytool -list -v -keystore "$KEYSTORE_PATH" -alias "$KEY_ALIAS" -storepass "$STORE_PASSWORD" | sed -n 's/^[[:space:]]*SHA256: //p' | head -n 1)"
           test -n "$FINGERPRINT"
@@ -94,7 +89,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload signed release APK and AAB
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        if: env.ANDROID_KEYSTORE_BASE64 != '' && env.ANDROID_KEYSTORE_PASSWORD != '' && env.ANDROID_KEY_ALIAS != '' && env.ANDROID_KEY_PASSWORD != ''
         uses: actions/upload-artifact@v4
         with:
           name: nimatbd-release-apk-aab
