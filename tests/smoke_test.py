@@ -13,10 +13,13 @@ assert '<html lang="fa" dir="rtl">' in html, "The app must remain Persian and RT
 for section_id in (
     "projectHub", "musicCommandCenter", "creativeStudio", "goalTracker",
     "decisionLog", "tasksSection", "calendarSection", "sharedNotesInbox",
-    "notesSection",
 ):
     assert f'id="{section_id}"' in html, f"Missing V1 section: {section_id}"
 
+assert 'id="notesSection"' not in html, "The generic notes page should remain removed"
+assert "workspaceNotebook" not in html, "Generic bottom notebooks should remain removed"
+for field_id in ("lyricTitle", "lyricBeatName", "lyricProject", "lyricType", "lyricStatus", "lyricDate", "lyricLink", "saveReleaseMeta"):
+    assert f'id="{field_id}"' in html, f"Missing editable song metadata field: {field_id}"
 assert manifest.get("start_url") == "./"
 assert manifest.get("scope") == "./"
 assert manifest.get("display") == "standalone"
