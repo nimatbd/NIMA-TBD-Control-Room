@@ -127,6 +127,92 @@ body.workspace-open #workspaceToolbar{padding-top:0;margin-top:0}
 .task{background:rgba(247,246,241,.8);border:1px solid rgba(110,116,109,.15);color:var(--txt)}
 .empty{border:1px dashed rgba(102,115,107,.3);color:#858982}
 @media(max-width:720px){main{padding:14px 12px 50px}.workspacePage>.section{padding:16px;min-height:calc(100dvh - 80px)}.brand{font-size:20px}.workspaceLink{min-height:112px}#lyricText{padding:18px 14px}}
+
+/* NIMATBD dark Samsung Notes inspired workspace */
+:root{color-scheme:dark;--bg:#202225;--panel:#292c2f;--panel2:#323639;--line:#3a3f42;--txt:#e8e9e6;--muted:#a6aaa6;--accent:#aeb8b0;--green:#9eb5a5;--yellow:#c7b18b;--ink:#d8dbd7}
+html,body{background:#202225!important;color:#e8e9e6}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -35%,#34383a 0%,transparent 55%),linear-gradient(180deg,#24272a 0%,#1d2022 100%)!important;font-family:"Vazirmatn","IRANSansX","Segoe UI",Tahoma,sans-serif;direction:ltr;text-align:left}
+body:before{content:"NIMATBD";color:rgba(222,228,222,.025);font-size:clamp(72px,16vw,220px);letter-spacing:.13em}
+header{display:none!important}
+main{max-width:1500px;margin:0 auto;padding:16px 22px 56px;direction:ltr;text-align:left}
+.welcome,.quickNav{display:none!important}
+#workspaceToolbar{display:flex;justify-content:flex-start;align-items:center;margin:0 0 10px;padding:0;min-height:36px}
+#workspaceToolbar:not(.visible){display:none}
+#workspaceToolbar .pageTitle{display:none}
+#backHome{background:transparent;border:0;color:#c3c9c4;padding:7px 0;font-size:13px}
+#accountBar{direction:ltr;justify-content:flex-start!important;margin:0 0 12px!important}
+#accountBar button{margin-left:auto}
+#homePage{direction:ltr}
+.workspaceLinks{direction:ltr;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 30px}
+.workspaceLink{direction:ltr;text-align:left;align-items:flex-start;justify-content:flex-start;min-height:102px;padding:15px 16px;background:#292d30;border:1px solid #3b4142;border-radius:13px;color:#e7eae6;box-shadow:none;transition:background .16s ease,border-color .16s ease}
+.workspaceLink:hover{background:#33383a;border-color:#68736b;transform:translateY(-1px)}
+.workspaceLink .symbol{font-size:20px;color:#b4beb6}
+.workspaceLink strong{font-size:14px;font-weight:650}
+.workspaceLink small{font-size:11px;color:#a6ada7;text-align:left}
+#dashboard{direction:ltr;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:0;padding-top:18px;border-top:1px solid #353a3c}
+#dashboard .card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:10px 12px;text-align:left}
+#dashboard .metric{font-size:25px;color:#e5e9e4}
+#dashboard .sub,#dashboard p{font-size:11px;color:#a6ada7}
+#dashboard .card:nth-child(1),#dashboard .card:nth-child(2){background:#2c3032;border-radius:12px}
+.workspacePage{direction:ltr;text-align:left}
+.workspacePage>.section{min-height:calc(100dvh - 76px);padding:4px 0 0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.workspacePage .section>.row{direction:ltr;justify-content:flex-start;align-items:center;margin:0 0 12px}
+.workspacePage .section>.row h2,.workspacePage .section>h2{font-size:18px;font-weight:650;color:#edf0ec;margin:0;text-align:left}
+.workspacePage .section>.row p,.workspacePage .section>p{display:none!important}
+.workspacePage .tag{margin-left:auto;background:transparent;color:#aab3ac;border:0;padding:0}
+form.releaseForm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:0 0 14px;direction:ltr}
+.releaseForm input,.releaseForm select,.releaseForm textarea,.workspacePage input,.workspacePage select{width:100%;min-width:0;max-width:none;min-height:42px;padding:9px 11px;background:#2c3032;border:0;border-bottom:1px solid #4a5150;border-radius:5px;color:#e7eae6;text-align:left;direction:ltr;font-family:inherit;font-size:13px;box-shadow:none}
+.releaseForm input:focus,.releaseForm select:focus,.workspacePage input:focus,.workspacePage select:focus{outline:none;border-bottom-color:#aab8ad;background:#303638}
+.releaseForm input::placeholder,.workspacePage input::placeholder{color:#969e98}
+.releaseForm .wide,.releaseForm textarea.wide{grid-column:span 2}
+.releaseForm button.wide{grid-column:1/-1}
+.releaseForm button{justify-self:start}
+.releaseGrid{direction:ltr;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+.releaseCard{direction:ltr;text-align:left;background:#292d30!important;border:0!important;border-bottom:1px solid #414749!important;border-radius:8px!important;box-shadow:none!important;padding:13px!important}
+.releaseCard h3,.releaseCard p,.releaseCard .releaseMeta{text-align:left;color:#e3e7e2}
+.releaseMeta{direction:ltr;justify-content:flex-start}
+.releaseActions{direction:ltr;justify-content:flex-start;flex-wrap:wrap}
+.releaseNote{color:#aeb5af}
+.btn{background:#33383a;border:1px solid #464d4c;color:#e1e6e1;border-radius:7px;box-shadow:none}
+.btn.primary{background:#aeb8b0;color:#202522;border-color:#aeb8b0}
+input,select,textarea{font-family:inherit}
+.empty{background:transparent;border:0;border-radius:0;color:#8f9891;text-align:left;padding:14px 0}
+#taskForm{direction:ltr;grid-template-columns:repeat(5,minmax(0,1fr))}
+#taskForm input,#taskForm select{width:100%;max-width:none;min-width:0}
+#taskForm button{grid-column:auto}
+.tasklist{direction:ltr}
+.task{direction:ltr;text-align:left;background:#292d30;border:0;border-bottom:1px solid #3c4243;border-radius:5px}
+.taskname{text-align:left}
+.notes{width:100%;min-height:calc(100dvh - 270px);resize:none;background:transparent!important;border:0!important;border-radius:0!important;border-top:1px solid #3b4241!important;color:#e4e9e4;padding:22px 4px!important;text-align:left;direction:ltr;font:16px/2 "Vazirmatn",Tahoma,sans-serif;outline:none;box-shadow:none!important}
+#lyricEditor{background:#202326!important;direction:ltr}
+.lyricTop{background:#25292b!important;border-bottom:1px solid #3b4240!important;text-align:left}
+.lyricTopRow{direction:ltr}
+.lyricSongTitle{text-align:left}
+.lyricMeta{text-align:left;direction:ltr}
+.lyricToolbar{justify-content:flex-start}
+#lyricText{background:transparent!important;color:#e8ece8!important;border:0!important;border-radius:0!important;text-align:left!important;direction:ltr!important;padding:24px max(22px,calc((100vw - 940px)/2))!important;font:16px/2.1 "Vazirmatn",Tahoma,sans-serif!important}
+#lyricText::placeholder{color:#747e77}
+.releaseFilters{direction:ltr;justify-content:flex-start}
+.releaseFilters button.active{background:#aeb8b0;color:#202522;border-color:#aeb8b0}
+.authPanel{background:#292d30!important;border:1px solid #3b4241!important;color:#e6e9e5}
+.authPanel p,.authHint{color:#aab1ab}
+#projects .releaseCard{cursor:default}
+@media(min-width:1100px){.workspacePage>.section{max-width:100%}}
+@media(max-width:900px){form.releaseForm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){
+ main{padding:12px 14px 42px}
+ .workspaceLinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .workspaceLink{min-height:92px;padding:12px}
+ form.releaseForm,#taskForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .releaseForm input,.releaseForm select,.workspacePage input,.workspacePage select{font-size:12px;min-height:40px;padding:8px}
+ .releaseForm .wide,.releaseForm textarea.wide{grid-column:1/-1}
+ .releaseGrid{grid-template-columns:1fr}
+ .workspacePage>.section{min-height:calc(100dvh - 58px)}
+ #dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lyricText{padding:18px 14px!important;font-size:15px!important}
+ .notes{min-height:calc(100dvh - 250px)}
+ #taskForm button{grid-column:1/-1}
+}
 </style></head>
 <body>
 <header><div><div class="brand">NIMATBD</div><div class="sub">Music · Ideas · Creative life</div></div><div class="date" id="today"></div></header>
@@ -169,13 +255,11 @@ body.workspace-open #workspaceToolbar{padding-top:0;margin-top:0}
 <div class="section card" id="musicCommandCenter">
 <div class="row"><div><h2>آرشیو آهنگ‌ها</h2><p>برای هر ترک یک دفتر مستقل؛ مشخصات بالا و متن کامل در فضای نوشتن.</p></div><span class="tag" id="releaseCount">۰ اثر</span></div>
 <form id="releaseForm" class="releaseForm">
-<input id="releaseTitle" placeholder="نام آهنگ" maxlength="120" required aria-label="نام آهنگ"><input id="releaseBeatName" placeholder="نام بیت / Beat name" maxlength="140" aria-label="نام بیت"><select id="releaseProject" aria-label="پروژه مرتبط"><option value="">بدون پروژه</option></select>
-<input id="releaseProducer" placeholder="Producer / سازنده بیت" maxlength="120" aria-label="سازنده بیت"><input id="releaseBpm" type="number" min="1" max="300" placeholder="BPM" aria-label="تمپو"><input id="releaseKey" placeholder="گام آهنگ (مثلاً F minor)" maxlength="40" aria-label="گام آهنگ"><select id="releaseType" aria-label="نوع انتشار"><option value="single">تک‌آهنگ</option><option value="ep">EP</option><option value="album">آلبوم</option><option value="mixtape">می‌کستیپ</option></select>
-<input id="releaseGenre" placeholder="حال‌وهوا / سبک (مثلاً R&B)" maxlength="80" aria-label="سبک موسیقی">
+<input id="releaseTitle" placeholder="نام آهنگ" maxlength="120" required aria-label="نام آهنگ"><input id="releaseBeatName" placeholder="نام بیت" maxlength="140" aria-label="نام بیت"><select id="releaseProject" aria-label="پروژه مرتبط"><option value="">بدون پروژه</option></select>
+<select id="releaseType" aria-label="نوع انتشار"><option value="single">تک‌آهنگ</option><option value="ep">EP</option><option value="album">آلبوم</option><option value="mixtape">می‌کستیپ</option></select>
 <select id="releaseStatus" aria-label="مرحله فعلی"><option value="idea">ایده</option><option value="writing">نوشتن</option><option value="production">تولید</option><option value="mixing">میکس</option><option value="mastering">مسترینگ</option><option value="ready">آماده انتشار</option><option value="scheduled">زمان‌بندی‌شده</option><option value="released">منتشرشده</option><option value="on_hold">متوقف</option></select>
 <input id="releaseDate" type="date" aria-label="تاریخ هدف انتشار">
 <input id="releaseLink" type="url" placeholder="لینک اثر / اسمارت‌لینک (اختیاری)" aria-label="لینک انتشار">
-<textarea id="releaseNotes" class="wide" placeholder="یادداشت کوتاه: وضعیت، ایده هوک، موارد باقی‌مانده..." maxlength="2000"></textarea>
 <button class="btn primary wide" type="submit">＋ ساخت دفتر آهنگ</button>
 </form>
 <div class="releaseFilters" id="releaseFilters"><button type="button" class="btn active" data-release-filter="all">همه آثار</button><button type="button" class="btn" data-release-filter="incomplete">در حال تکمیل</button><button type="button" class="btn" data-release-filter="complete">متن کامل</button><button type="button" class="btn" data-release-filter="pipeline">مسیر انتشار</button></div><div id="releases" class="releaseGrid"><div class="empty">در حال بارگذاری آثار…</div></div>
@@ -231,25 +315,7 @@ body.workspace-open #workspaceToolbar{padding-top:0;margin-top:0}
 <div class="section card" id="calendarSection"><div class="row"><div><h2>تقویم و برنامه‌ها</h2><p>رویدادهای مهم، جلسات و موعدهای شخصی را در یک‌جا ثبت کن.</p></div><span class="tag" id="calendarCount">۰ رویداد</span></div><form id="calendarForm" class="releaseForm"><input id="calendarTitle" placeholder="عنوان رویداد" maxlength="160" required aria-label="عنوان رویداد"><input id="calendarStart" type="datetime-local" required aria-label="شروع رویداد"><input id="calendarEnd" type="datetime-local" required aria-label="پایان رویداد"><textarea id="calendarDescription" class="wide" placeholder="توضیحات (اختیاری)" maxlength="1200"></textarea><button class="btn primary wide" type="submit">＋ ثبت رویداد</button></form><div id="calendarEvents" class="releaseGrid"><div class="empty">در حال بارگذاری رویدادها…</div></div></div>\n<div class="section card" id="microsoftOneNote"><div class="row"><div><h2>Microsoft OneNote Sync</h2><p>اتصال امن OneNote برای همگام‌سازی یادداشت‌ها با Control Room.</p></div><span class="tag" id="oneNoteStatus">هنوز متصل نیست</span></div><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn primary" id="connectOneNote" type="button">اتصال حساب Microsoft</button><button class="btn" id="loadOneNoteBooks" type="button">بررسی دفترچه‌ها و بخش‌ها</button><button class="btn" id="syncOneNote" type="button">همگام‌سازی یادداشت‌ها</button></div><div id="oneNoteBooks" class="sub" style="margin-top:12px">پس از اتصال حساب Microsoft، دفترچه NIMA T.B.D و بخش Control Room را اینجا بررسی می‌کنیم.</div></div>
 <div class="section card" id="sharedNotesInbox"><div class="row"><div><h2>Samsung Notes Inbox</h2><p>یادداشت‌هایی که از منوی اشتراک‌گذاری گوشی به کنترل‌روم می‌فرستی.</p></div><span class="tag" id="sharedNoteCount">۰ یادداشت</span></div><div id="sharedNotesList" class="releaseGrid"><div class="empty">یادداشت اشتراکی جدیدی دریافت نشده است.</div></div></div>
 <div class="section card" id="notesSection"><h2>یادداشت مرکزی</h2><p style="margin-bottom:10px">ایده‌ها و تصمیم‌های مهم را اینجا نگه دار.</p><textarea id="notes" class="notes" placeholder="یادداشت‌های پروژه..."></textarea><div class="row" style="margin-top:10px"><span class="sub" id="saveState">ذخیره خودکار روی همین دستگاه</span><button class="btn" id="export">خروجی پشتیبان JSON</button></div></div>
-<div id="lyricEditor" aria-hidden="true"><div class="lyricTop"><div class="lyricTopRow"><button class="btn" id="closeLyrics" type="button">بستن</button><div class="lyricSongTitle" id="lyricSongTitle">متن آهنگ</div><button class="btn primary" id="saveLyrics" type="button">ذخیره</button></div><div class="lyricMeta" id="lyricMeta"></div><div class="lyricToolbar"><span class="tag">فضای نوشتن تمام‌صفحه</span><span class="sub" id="lyricSaveState">ذخیره‌نشده</span></div></div><textarea id="lyricText" spellcheck="false" placeholder="Verse 1
-
-اینجا ورس اول را بنویس...
-
-Pre-Chorus
-
-...
-
-Chorus
-
-...
-
-Verse 2
-
-...
-
-Bridge / Outro
-
-..."></textarea><div class="lyricFooter">متن آهنگ به‌صورت خصوصی در حساب Control Room ذخیره می‌شود.</div></div></main>
+<div id="lyricEditor" aria-hidden="true"><div class="lyricTop"><div class="lyricTopRow"><button class="btn" id="closeLyrics" type="button">بستن</button><div class="lyricSongTitle" id="lyricSongTitle">متن آهنگ</div><button class="btn primary" id="saveLyrics" type="button">ذخیره</button></div><div class="lyricMeta" id="lyricMeta"></div><div class="lyricToolbar"><span class="sub" id="lyricSaveState">ذخیره‌نشده</span></div></div><textarea id="lyricText" spellcheck="false" placeholder=""></textarea></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=s=>document.querySelector(s), legacyKey='nima-tbd-control-room-v1', legacyOwnerKey='nima-tbd-legacy-owner';
@@ -284,7 +350,7 @@ workspacePages.forEach(p=>{
  page.className='workspacePage';page.id='page-'+p.id;page.dataset.page=p.id;
  if(section){section.parentNode.removeChild(section);page.append(section);mainRoot.append(page)}
 });
-homePage.append(shortcuts);
+homePage.append(shortcuts);homePage.append(dash);
 function showWorkspacePage(id){
  const found=workspacePages.find(p=>p.id===id);
  document.body.classList.toggle('workspace-open',!!found);
@@ -327,15 +393,15 @@ $('#musicIdeasList').addEventListener('click',async e=>{const id=e.target.datase
 const releaseStatuses={idea:'ایده',writing:'نوشتن',production:'تولید',mixing:'میکس',mastering:'مسترینگ',ready:'آماده انتشار',scheduled:'زمان‌بندی‌شده',released:'منتشرشده',on_hold:'متوقف'};
 const releaseTypes={single:'تک‌آهنگ',ep:'EP',album:'آلبوم',mixtape:'می‌کستیپ'};
 let releaseFilter='all',lyricsTimer=null;
-function openLyrics(id){const r=releases.find(x=>x.id===id);if(!r)return;const editor=$('#lyricEditor');editor.dataset.releaseId=id;$('#lyricSongTitle').textContent=r.title;$('#lyricMeta').textContent=[r.beat_name?'بیت: '+r.beat_name:null,r.producer?'Producer: '+r.producer:null,r.bpm?'BPM '+r.bpm:null,r.musical_key?'گام: '+r.musical_key:null,releaseTypes[r.release_type]||r.release_type,projects.find(p=>p.id===r.project_id)?.name||'بدون پروژه',r.genre].filter(Boolean).join(' · ');$('#lyricText').value=r.lyrics||'';$('#lyricSaveState').textContent='آخرین نسخه ذخیره‌شده';editor.classList.add('open');editor.setAttribute('aria-hidden','false');setTimeout(()=>$('#lyricText').focus(),80)}
+function openLyrics(id){const r=releases.find(x=>x.id===id);if(!r)return;const editor=$('#lyricEditor');editor.dataset.releaseId=id;$('#lyricSongTitle').textContent=r.title;$('#lyricMeta').textContent=[r.beat_name?'بیت: '+r.beat_name:null,releaseTypes[r.release_type]||r.release_type,projects.find(p=>p.id===r.project_id)?.name||'بدون پروژه'].filter(Boolean).join(' · ');$('#lyricText').value=r.lyrics||'';$('#lyricSaveState').textContent='آخرین نسخه ذخیره‌شده';editor.classList.add('open');editor.setAttribute('aria-hidden','false');setTimeout(()=>$('#lyricText').focus(),80)}
 async function saveLyrics(){const id=$('#lyricEditor').dataset.releaseId;if(!id||!user)return;const lyrics=$('#lyricText').value;$('#lyricSaveState').textContent='در حال ذخیره…';const {error}=await sb.from('music_releases').update({lyrics}).eq('id',id).eq('user_id',user.id);if(error){$('#lyricSaveState').textContent='ذخیره ناموفق';status('ذخیره متن آهنگ ناموفق: '+error.message);return}const row=releases.find(x=>x.id===id);if(row)row.lyrics=lyrics;$('#lyricSaveState').textContent='ذخیره شد';}
 $('#closeLyrics').addEventListener('click',async()=>{if(lyricsTimer){clearTimeout(lyricsTimer);await saveLyrics()}$('#lyricEditor').classList.remove('open');$('#lyricEditor').setAttribute('aria-hidden','true')});
 $('#saveLyrics').addEventListener('click',saveLyrics);
 $('#lyricText').addEventListener('input',()=>{if(lyricsTimer)clearTimeout(lyricsTimer);$('#lyricSaveState').textContent='تغییرات ذخیره‌نشده';lyricsTimer=setTimeout(saveLyrics,1200)});
 $('#releaseFilters').addEventListener('click',e=>{const b=e.target.closest('[data-release-filter]');if(!b)return;releaseFilter=b.dataset.releaseFilter;document.querySelectorAll('[data-release-filter]').forEach(x=>x.classList.toggle('active',x===b));renderReleases()});
 async function addReleaseTask(id){const r=releases.find(x=>x.id===id);if(!r||!user)return;const title='ادامه تکمیل ترک: '+r.title;const {data:row,error}=await sb.from('tasks').insert({user_id:user.id,project_id:r.project_id||null,area:'music',title,status:'todo',priority:'medium'}).select('id').single();if(error){status('افزودن وظیفه ناموفق: '+error.message);return}data.tasks.unshift({id:row.id,name:title,area:'موسیقی',done:false,priority:'medium',projectId:r.project_id||null});render();status('وظیفه تکمیل این ترک به فهرست کارها اضافه شد.')}
-function renderReleases(){const root=$('#releases');root.innerHTML='';$('#releaseCount').textContent=fa(releases.length)+' اثر';updateOverview();if(!releases.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">هنوز اثری ثبت نشده. اولین ترک را از فرم بالا وارد مسیر انتشار کن.</div>';return}const visible=releases.filter(r=>releaseFilter==='incomplete'?!r.is_complete:releaseFilter==='complete'?!!r.is_complete:releaseFilter==='pipeline'?['ready','scheduled','released'].includes(r.status):true);if(!visible.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">در این دسته هنوز اثری وجود ندارد.</div>';return}visible.forEach(r=>{const card=document.createElement('article');card.className='releaseCard';const title=document.createElement('h3');title.textContent=r.title;const meta=document.createElement('div');meta.className='releaseMeta';[releaseTypes[r.release_type]||r.release_type,releaseStatuses[r.status]||r.status,r.beat_name?'بیت: '+r.beat_name:null,r.producer?'پرودیوسر: '+r.producer:null,r.bpm?'BPM '+r.bpm:null,r.musical_key?'گام '+r.musical_key:null,r.genre,projects.find(p=>p.id===r.project_id)?.name].filter(Boolean).forEach(v=>{const x=document.createElement('span');x.textContent=v;meta.append(x)});if(r.planned_release_date){const d=document.createElement('span');d.textContent='هدف: '+new Date(r.planned_release_date+'T00:00:00').toLocaleDateString('fa-IR');meta.append(d)}card.append(title,meta);if(r.notes){const note=document.createElement('p');note.className='releaseNote';note.textContent=r.notes;card.append(note)}if(r.smart_link){const link=document.createElement('a');link.className='releaseLink';link.href=r.smart_link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='بازکردن لینک اثر ↗';card.append(link)}const actions=document.createElement('div');actions.className='releaseActions';const lyricBtn=document.createElement('button');lyricBtn.className='btn primary';lyricBtn.type='button';lyricBtn.dataset.openLyrics=r.id;lyricBtn.textContent='✎ دفتر متن';const completeBtn=document.createElement('button');completeBtn.className='btn';completeBtn.type='button';completeBtn.dataset.toggleComplete=r.id;completeBtn.textContent=r.is_complete?'✓ متن کامل':'علامت‌گذاری متن کامل';const taskBtn=document.createElement('button');taskBtn.className='btn';taskBtn.type='button';taskBtn.dataset.addReleaseTask=r.id;taskBtn.textContent='＋ افزودن به وظایف';actions.append(lyricBtn,completeBtn,taskBtn);const select=document.createElement('select');select.dataset.releaseStatus=r.id;select.setAttribute('aria-label','تغییر مرحله '+r.title);Object.entries(releaseStatuses).forEach(([value,label])=>{const o=document.createElement('option');o.value=value;o.textContent=label;o.selected=value===r.status;select.append(o)});const del=document.createElement('button');del.className='btn';del.type='button';del.dataset.deleteRelease=r.id;del.textContent='حذف';actions.append(select,del);card.append(actions);root.append(card)})}
-$('#releaseForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const title=$('#releaseTitle').value.trim();if(!title)return;const link=$('#releaseLink').value.trim();const payload={user_id:user.id,project_id:$('#releaseProject').value||null,title,beat_name:$('#releaseBeatName').value.trim()||null,producer:$('#releaseProducer').value.trim()||null,bpm:$('#releaseBpm').value?Number($('#releaseBpm').value):null,musical_key:$('#releaseKey').value.trim()||null,release_type:$('#releaseType').value,status:$('#releaseStatus').value,genre:$('#releaseGenre').value.trim()||null,planned_release_date:$('#releaseDate').value||null,smart_link:link||null,notes:$('#releaseNotes').value.trim()||null,lyrics:'',is_complete:false};const button=$('#releaseForm button[type="submit"]');button.disabled=true;button.textContent='در حال ذخیره…';const {data:row,error}=await sb.from('music_releases').insert(payload).select('id,title,release_type,status,genre,planned_release_date,smart_link,notes,project_id,lyrics,is_complete,beat_name,producer,bpm,musical_key').single();button.disabled=false;button.textContent='＋ ثبت اثر در مسیر انتشار';if(error){status('ثبت اثر ناموفق: '+error.message);return}releases.unshift(row);renderReleases();$('#releaseForm').reset();showWorkspacePage('musicCommandCenter');status('اثر با موفقیت به آرشیو موسیقی اضافه شد.');});
+function renderReleases(){const root=$('#releases');root.innerHTML='';$('#releaseCount').textContent=fa(releases.length)+' اثر';updateOverview();if(!releases.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">هنوز اثری ثبت نشده. اولین ترک را از فرم بالا وارد مسیر انتشار کن.</div>';return}const visible=releases.filter(r=>releaseFilter==='incomplete'?!r.is_complete:releaseFilter==='complete'?!!r.is_complete:releaseFilter==='pipeline'?['ready','scheduled','released'].includes(r.status):true);if(!visible.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">در این دسته هنوز اثری وجود ندارد.</div>';return}visible.forEach(r=>{const card=document.createElement('article');card.className='releaseCard';const title=document.createElement('h3');title.textContent=r.title;const meta=document.createElement('div');meta.className='releaseMeta';[releaseTypes[r.release_type]||r.release_type,releaseStatuses[r.status]||r.status,r.beat_name?'بیت: '+r.beat_name:null,projects.find(p=>p.id===r.project_id)?.name].filter(Boolean).forEach(v=>{const x=document.createElement('span');x.textContent=v;meta.append(x)});if(r.planned_release_date){const d=document.createElement('span');d.textContent='هدف: '+new Date(r.planned_release_date+'T00:00:00').toLocaleDateString('fa-IR');meta.append(d)}card.append(title,meta);if(r.notes){const note=document.createElement('p');note.className='releaseNote';note.textContent=r.notes;card.append(note)}if(r.smart_link){const link=document.createElement('a');link.className='releaseLink';link.href=r.smart_link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='بازکردن لینک اثر ↗';card.append(link)}const actions=document.createElement('div');actions.className='releaseActions';const lyricBtn=document.createElement('button');lyricBtn.className='btn primary';lyricBtn.type='button';lyricBtn.dataset.openLyrics=r.id;lyricBtn.textContent='✎ دفتر متن';const completeBtn=document.createElement('button');completeBtn.className='btn';completeBtn.type='button';completeBtn.dataset.toggleComplete=r.id;completeBtn.textContent=r.is_complete?'✓ متن کامل':'علامت‌گذاری متن کامل';const taskBtn=document.createElement('button');taskBtn.className='btn';taskBtn.type='button';taskBtn.dataset.addReleaseTask=r.id;taskBtn.textContent='＋ افزودن به وظایف';actions.append(lyricBtn,completeBtn,taskBtn);const select=document.createElement('select');select.dataset.releaseStatus=r.id;select.setAttribute('aria-label','تغییر مرحله '+r.title);Object.entries(releaseStatuses).forEach(([value,label])=>{const o=document.createElement('option');o.value=value;o.textContent=label;o.selected=value===r.status;select.append(o)});const del=document.createElement('button');del.className='btn';del.type='button';del.dataset.deleteRelease=r.id;del.textContent='حذف';actions.append(select,del);card.append(actions);root.append(card)})}
+$('#releaseForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const title=$('#releaseTitle').value.trim();if(!title)return;const link=$('#releaseLink').value.trim();const payload={user_id:user.id,project_id:$('#releaseProject').value||null,title,beat_name:$('#releaseBeatName').value.trim()||null,release_type:$('#releaseType').value,status:$('#releaseStatus').value,planned_release_date:$('#releaseDate').value||null,smart_link:link||null,notes:null,lyrics:'',is_complete:false};const button=$('#releaseForm button[type="submit"]');button.disabled=true;button.textContent='در حال ذخیره…';const {data:row,error}=await sb.from('music_releases').insert(payload).select('id,title,release_type,status,genre,planned_release_date,smart_link,notes,project_id,lyrics,is_complete,beat_name,producer,bpm,musical_key').single();button.disabled=false;button.textContent='＋ ساخت دفتر آهنگ';if(error){status('ثبت اثر ناموفق: '+error.message);return}releases.unshift(row);renderReleases();$('#releaseForm').reset();showWorkspacePage('musicCommandCenter');status('اثر با موفقیت به آرشیو موسیقی اضافه شد.');});
 $('#releases').addEventListener('change',async e=>{const id=e.target.dataset.releaseStatus;if(!id||!user)return;const next=e.target.value;const {error}=await sb.from('music_releases').update({status:next}).eq('id',id).eq('user_id',user.id);if(error){status('به‌روزرسانی مرحله ناموفق: '+error.message);await loadCloud();return}const row=releases.find(r=>r.id===id);if(row)row.status=next;status('مرحله اثر به‌روزرسانی شد.')});
 $('#releases').addEventListener('click',async e=>{const lyricId=e.target.dataset.openLyrics;if(lyricId){openLyrics(lyricId);return}const completeId=e.target.dataset.toggleComplete;if(completeId&&user){const row=releases.find(x=>x.id===completeId);const next=!row.is_complete;const {error}=await sb.from('music_releases').update({is_complete:next}).eq('id',completeId).eq('user_id',user.id);if(error){status('تغییر وضعیت کامل بودن متن ناموفق: '+error.message);return}row.is_complete=next;renderReleases();status(next?'متن به بخش آثار کامل منتقل شد.':'اثر به فهرست آثار در حال تکمیل برگشت.');return}const taskId=e.target.dataset.addReleaseTask;if(taskId){await addReleaseTask(taskId);return}const id=e.target.dataset.deleteRelease;if(!id||!user)return;if(!confirm('این اثر از فهرست انتشار حذف شود؟'))return;const {error}=await sb.from('music_releases').delete().eq('id',id).eq('user_id',user.id);if(error){status('حذف اثر ناموفق: '+error.message);return}releases=releases.filter(r=>r.id!==id);renderReleases();status('اثر از فهرست انتشار حذف شد.')});
 
