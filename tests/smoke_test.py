@@ -27,6 +27,11 @@ for entry_type in ("project", "musicIdea", "asset", "goal", "decision", "task", 
     assert f"{entry_type}:{{label:" in html, f"Missing editable notebook type: {entry_type}"
 for field_id in ("lyricTitle", "lyricBeatName", "lyricProject", "lyricType", "lyricStatus", "lyricDate", "lyricLink", "saveReleaseMeta"):
     assert f'id="{field_id}"' in html, f"Missing editable song metadata field: {field_id}"
+assert manifest.get("name") == "NIMATBD — Control Room", "PWA display name must use unified NIMATBD branding"
+assert manifest.get("short_name") == "NIMATBD", "PWA short name must use unified NIMATBD branding"
+assert "NIMA T.B.D" not in html, "Legacy dotted brand must not appear in the visible app"
+assert "NIMATBD" in html, "Unified NIMATBD brand must appear in the app"
+assert "nima-tbd-control-room-v9" in (ROOT / "sw.js").read_text(encoding="utf-8"), "PWA cache must be bumped for the new release"
 assert manifest.get("start_url") == "./"
 assert manifest.get("scope") == "./"
 assert manifest.get("display") == "standalone"
