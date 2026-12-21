@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d0d11"><meta name="description" content="NIMA T.B.D — Personal artist command center"><meta name="application-name" content="NIMA T.B.D Control Room"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><title>NIMA T.B.D — Control Room</title>
+<meta name="theme-color" content="#d8d6d1"><meta name="description" content="NIMA T.B.D — Personal artist command center"><meta name="application-name" content="NIMA T.B.D Control Room"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><title>NIMA T.B.D — Control Room</title>
 <style>
 :root{--bg:#0d0d11;--panel:#17171e;--panel2:#20202a;--line:#30303b;--txt:#f4f1f8;--muted:#a6a2b1;--accent:#c6a6ff;--green:#9ad9b0;--yellow:#f0cb83}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -15%,#35244d 0,transparent 42%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
@@ -84,7 +84,7 @@ html{background:var(--bg)}
 body{min-height:100vh;background:linear-gradient(145deg,#e1dfd9 0%,#d4d2cc 48%,#c9c7c1 100%);color:var(--txt);font-family:"Vazirmatn","IRANSansX","Segoe UI",Tahoma,sans-serif;position:relative}
 body:before{content:"NIMATBD";position:fixed;z-index:0;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Manrope","Segoe UI",sans-serif;font-size:clamp(72px,17vw,230px);font-weight:800;letter-spacing:.11em;color:rgba(66,75,69,.045);white-space:nowrap}
 header,main,#workspaceToolbar,footer{position:relative;z-index:1}
-header{background:rgba(224,222,216,.84);border:0;border-bottom:1px solid rgba(100,108,101,.15);backdrop-filter:blur(18px);padding:16px max(20px,calc((100% - 1320px)/2)}
+header{background:rgba(224,222,216,.84);border:0;border-bottom:1px solid rgba(100,108,101,.15);backdrop-filter:blur(18px);padding:16px max(20px,calc((100% - 1320px)/2))}
 .brand{font-family:"Manrope","Vazirmatn",sans-serif;font-size:24px;letter-spacing:.13em;color:#303832;font-weight:850}
 .brand span{color:var(--accent)}
 .sub,.date,p,.releaseMeta{color:var(--muted)}
@@ -104,6 +104,11 @@ input::placeholder,textarea::placeholder{color:#9a9b95}
 #workspaceToolbar .btn{background:transparent}
 body.workspace-open header,body.workspace-open .welcome,body.workspace-open footer{display:none}
 body.workspace-open main{padding-top:0}
+#lyricText{text-align:left}
+#notes{text-align:left;direction:rtl}
+#projectHub{background:linear-gradient(145deg,rgba(244,243,238,.92),rgba(220,221,214,.82));}
+#projectHub .releaseForm{padding:18px;border-radius:16px;background:rgba(207,211,203,.35);grid-template-columns:repeat(2,minmax(0,1fr))}
+#projectHub .releaseForm input,#projectHub .releaseForm select,#projectHub .releaseForm textarea{background:rgba(250,249,245,.9);border-color:rgba(94,108,97,.16)}
 body.workspace-open #workspaceToolbar{padding-top:0;margin-top:0}
 .workspacePage>.section{min-height:calc(100dvh - 100px);padding:22px;background:rgba(239,238,233,.68)}
 .releaseForm{gap:12px}
@@ -259,11 +264,11 @@ const workspacePages=[
 {id:'creativeStudio',title:'استودیوی خلاقیت',symbol:'✳',desc:'محتوا، طراحی و دارایی‌ها'},
 {id:'goalTracker',title:'هدف‌ها',symbol:'◎',desc:'هدف‌های قابل‌اندازه‌گیری'},
 {id:'decisionLog',title:'تصمیم‌ها',symbol:'⌁',desc:'ثبت تصمیم‌های مهم'},
-{id:'tasksSection',title:'وظایف',symbol:'☑',desc:'کارهای باز و قدم بعدی'},
 {id:'calendarSection',title:'تقویم',symbol:'▣',desc:'رویدادها و موعدها'},
 {id:'sharedNotesInbox',title:'Samsung Notes',symbol:'▤',desc:'یادداشت‌های ارسال‌شده از گوشی'},
 {id:'notesSection',title:'دفتر یادداشت',symbol:'✎',desc:'فضای آزاد برای یادداشت‌برداری'},
-{id:'microsoftOneNote',title:'OneNote',symbol:'◫',desc:'اتصال و همگام‌سازی اختیاری'}
+{id:'microsoftOneNote',title:'OneNote',symbol:'◫',desc:'اتصال و همگام‌سازی اختیاری'},
+{id:'tasksSection',title:'وظایف',symbol:'☑',desc:'کارهای باز و قدم بعدی'}
 ];
 const mainRoot=$('main'),homePage=document.createElement('div');homePage.id='homePage';
 const dash=$('#dashboard'),shortcuts=document.querySelector('.grid.section');
@@ -316,8 +321,8 @@ async function enter(session){user=session?.user||null;if(!user){activeUserId=nu
 
 
 async function loadMusicIdeas(){const {data:rows,error}=await sb.from('notes').select('id,title,body,created_at').eq('user_id',user.id).eq('area','music_ideas').order('created_at',{ascending:false});if(error)throw error;musicIdeas=rows||[];renderMusicIdeas()}
-function renderMusicIdeas(){const root=$('#musicIdeasList');if(!root)return;root.innerHTML='';$('#musicIdeaCount').textContent=fa(musicIdeas.length)+' ایده';if(!musicIdeas.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">ایدهٔ اولت را همین‌جا ثبت کن؛ حتی اگر فقط یک عبارت کوتاه باشد.</div>';return}musicIdeas.forEach(idea=>{const card=document.createElement('article');card.className='releaseCard';const title=document.createElement('h3');title.textContent=idea.title;const body=document.createElement('p');body.className='releaseNote';body.textContent=idea.body||'یادداشت کوتاه';const meta=document.createElement('div');meta.className='releaseMeta';const date=document.createElement('span');date.textContent=new Date(idea.created_at).toLocaleDateString('fa-IR');meta.append(date);const del=document.createElement('button');del.className='btn';del.type='button';del.dataset.deleteMusicIdea=idea.id;del.textContent='حذف ایده';const actions=document.createElement('div');actions.className='releaseActions';actions.append(del);card.append(title,meta,body,actions);root.append(card)})}
-$('#musicIdeaForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const title=$('#musicIdeaTitle').value.trim(),body=$('#musicIdeaBody').value.trim();if(!title)return;const button=$('#musicIdeaForm button[type="submit"]');button.disabled=true;const {data:row,error}=await sb.from('notes').insert({user_id:user.id,area:'music_ideas',title,body,tags:['music-idea']}).select('id,title,body,created_at').single();button.disabled=false;if(error){status('ثبت ایده ناموفق: '+error.message);return}musicIdeas.unshift(row);renderMusicIdeas();$('#musicIdeaForm').reset();status('ایده در مرکز ایده‌ها ذخیره شد.')});
+function renderMusicIdeas(){const root=$('#musicIdeasList');if(!root)return;root.innerHTML='';$('#musicIdeaCount').textContent=fa(musicIdeas.length)+' ایده';if(!musicIdeas.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">ایدهٔ اولت را همین‌جا ثبت کن؛ حتی اگر فقط یک عبارت کوتاه باشد.</div>';return}musicIdeas.forEach(idea=>{const card=document.createElement('article');card.className='releaseCard';const title=document.createElement('h3');title.textContent=idea.title;const body=document.createElement('p');body.className='releaseNote';body.textContent=idea.body||'یادداشت کوتاه';const meta=document.createElement('div');meta.className='releaseMeta';const kind=document.createElement('span');kind.textContent=({song:'ایدهٔ آهنگ',hook:'هوک / ملودی',phrase:'عبارت / قافیه',concept:'موضوع / کانسپت'})[(idea.tags||[]).find(t=>t!=='music-idea')]||'ایدهٔ موسیقی';meta.append(kind);const date=document.createElement('span');date.textContent=new Date(idea.created_at).toLocaleDateString('fa-IR');meta.append(date);const del=document.createElement('button');del.className='btn';del.type='button';del.dataset.deleteMusicIdea=idea.id;del.textContent='حذف ایده';const actions=document.createElement('div');actions.className='releaseActions';actions.append(del);card.append(title,meta,body,actions);root.append(card)})}
+$('#musicIdeaForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const title=$('#musicIdeaTitle').value.trim(),body=$('#musicIdeaBody').value.trim(),ideaType=$('#musicIdeaType').value;if(!title)return;const button=$('#musicIdeaForm button[type="submit"]');button.disabled=true;const {data:row,error}=await sb.from('notes').insert({user_id:user.id,area:'music_ideas',title,body,tags:['music-idea',ideaType]}).select('id,title,body,created_at').single();button.disabled=false;if(error){status('ثبت ایده ناموفق: '+error.message);return}musicIdeas.unshift(row);renderMusicIdeas();$('#musicIdeaForm').reset();status('ایده در مرکز ایده‌ها ذخیره شد.')});
 $('#musicIdeasList').addEventListener('click',async e=>{const id=e.target.dataset.deleteMusicIdea;if(!id||!user)return;if(!confirm('این ایده حذف شود؟'))return;const {error}=await sb.from('notes').delete().eq('id',id).eq('user_id',user.id);if(error){status('حذف ایده ناموفق: '+error.message);return}musicIdeas=musicIdeas.filter(x=>x.id!==id);renderMusicIdeas();status('ایده حذف شد.')});
 const releaseStatuses={idea:'ایده',writing:'نوشتن',production:'تولید',mixing:'میکس',mastering:'مسترینگ',ready:'آماده انتشار',scheduled:'زمان‌بندی‌شده',released:'منتشرشده',on_hold:'متوقف'};
 const releaseTypes={single:'تک‌آهنگ',ep:'EP',album:'آلبوم',mixtape:'می‌کستیپ'};
