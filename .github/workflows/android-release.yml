@@ -10,7 +10,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -50,37 +50,6 @@ jobs:
         env:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/nimatbd-upload.jks
         run: gradle --no-daemon assembleRelease bundleRelease
-      - name: Generate Digital Asset Links
-        if: github.event_name != 'pull_request' && env.ANDROID_KEYSTORE_BASE64 != '' && env.ANDROID_KEYSTORE_PASSWORD != '' && env.ANDROID_KEY_ALIAS != '' && env.ANDROID_KEY_PASSWORD != ''
-        env:
-          KEYSTORE_PATH: ${{ runner.temp }}/nimatbd-upload.jks
-          STORE_PASSWORD: ${{ env.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ env.ANDROID_KEY_ALIAS }}
-        run: |
-          FINGERPRINT="$(keytool -list -v -keystore "$KEYSTORE_PATH" -alias "$KEY_ALIAS" -storepass "$STORE_PASSWORD" | sed -n 's/^[[:space:]]*SHA256: //p' | head -n 1)"
-          test -n "$FINGERPRINT"
-          mkdir -p .well-known
-          FINGERPRINT="$FINGERPRINT" python3 - <<'PY'
-          import json, os
-          payload = [{
-              "relation": ["delegate_permission/common.handle_all_urls"],
-              "target": {
-                  "namespace": "android_app",
-                  "package_name": "com.nimatbd.controlroom",
-                  "sha256_cert_fingerprints": [os.environ["FINGERPRINT"]]
-              }
-          }]
-          with open(".well-known/assetlinks.json", "w", encoding="utf-8") as f:
-              json.dump(payload, f, ensure_ascii=False, indent=2)
-              f.write("\\n")
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .well-known/assetlinks.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Add NIMATBD Android Digital Asset Links"
-            git push
-          fi
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
